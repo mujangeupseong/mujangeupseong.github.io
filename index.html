@@ -108,6 +108,8 @@ ul,ol{margin:0;padding-left:1.2em}li{margin:0 0 9px;font-size:15px}
 #tools{gap:6px;right:12px;top:12px}h1{top:76px;font-size:56px}
 #pad{right:12px;bottom:88px}#tabs [role=tab]{font-size:14px}}
 @media(prefers-reduced-motion:reduce){body.nosound #bSnd{animation:none;box-shadow:0 0 0 5px #ff8a5c}#ring::before,#ring::after,#wait{animation:none}h1,#bar,#tools{transition:none}}
+#lite{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+body.lite h1{opacity:0}body.lite #ring{width:100%;height:100%}body.lite #ring::before,body.lite #ring::after,body.lite #ring *,body.lite #wait{display:none!important}
 </style>
 </head>
 <body class="intro">
@@ -1369,7 +1371,12 @@ function frame1(now,dt,rt=dt){const story=mode==='story',live=mode!=='intro'&&(!
 function loop(now){requestAnimationFrame(loop);const raw=(now-last)/1000;last=now;if(raw>0&&raw<.5){gt=gt*.95+raw*.05;if(++seen>80&&(ratio>1?gt>.034:gt>.046)&&ratio>.7){ratio=ratio>1?Math.max(1,ratio-.25):.7;seen=0;if(ratio<=1&&sun.shadow.map&&sun.shadow.mapSize.x>2048){sun.shadow.map.dispose();sun.shadow.map=null;sun.shadow.mapSize.set(2048,2048);ren.shadowMap.needsUpdate=true}size()}}frame1(now,Math.min(.05,raw),raw>0&&raw<1.6?raw:.05)}
 body.add('intro');info(null);$('#wait').remove();requestAnimationFrame(loop);
 }
-setTimeout(()=>{try{if(!self.THREE||!THREE.OrbitControls)throw 0;build()}catch(e){console.error(e);const w=$('#wait');if(w){w.classList.add('no');w.textContent='이 기기에서는 입체 화면을 열 수 없습니다. 오른쪽 위 단추로 근거와 활용 안은 읽을 수 있습니다.'}document.body.classList.remove('intro');$('#bInfo').onclick=()=>{$('#side').hidden=!$('#side').hidden};$('#bClose').onclick=()=>$('#side').hidden=true}},30);
+const start=()=>{try{if(!self.THREE||!THREE.OrbitControls)throw 0;build();return true}catch(e){console.error(e);const w=$('#wait');if(w){w.classList.add('no');w.textContent='이 기기에서는 입체 화면을 열 수 없습니다. 오른쪽 위 단추로 근거와 활용 안은 읽을 수 있습니다.'}document.body.classList.remove('intro');$('#bInfo').onclick=()=>{$('#side').hidden=!$('#side').hidden};$('#bClose').onclick=()=>$('#side').hidden=true}};
+/* 입체 그래픽 장치가 없는 곳에서는 그림으로 먼저 맞이하고, 누르면 그때 성을 세운다 */
+const soft=()=>{try{const gl=o=>{const g=document.createElement('canvas').getContext('webgl',o);if(!g)return null;const d=g.getExtension('WEBGL_debug_renderer_info'),n=d?''+g.getParameter(d.UNMASKED_RENDERER_WEBGL):'';g.getExtension('WEBGL_lose_context')?.loseContext();return n||'-'};const n=gl({failIfMajorPerformanceCaveat:true});return n?/swiftshader|llvmpipe|basic render/i.test(n):!!gl()}catch(e){return false}};
+if(soft()){const st=$('#stage'),im=new Image();im.id='lite';im.alt='새벽빛 속 무장읍성의 남문과 옹성, 해자를 건너는 다리';im.src='share.jpg';st.prepend(im);document.body.classList.add('lite');
+ st.addEventListener('click',function go(e){if(e.target.closest('a'))return;const b=e.target.closest('button')||$('#ring');e.preventDefault();e.stopImmediatePropagation();st.removeEventListener('click',go,true);document.body.classList.remove('lite');im.remove();if(start()||b.id==='bInfo')b.click()},true)}
+else setTimeout(start,30);
 }
 </script>
 </body>
