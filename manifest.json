@@ -1,0 +1,32 @@
+{
+ "name": "무장읍성, 들어서다",
+ "short_name": "무장읍성",
+ "lang": "ko",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#1b1530",
+ "theme_color": "#1b1530",
+ "description": "성문에 들어서면 18세기 고을의 하루가 열리는 고창 무장읍성 입체 가상 복원",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
